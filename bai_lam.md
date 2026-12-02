@@ -21,10 +21,10 @@ Repository:
 
 ### Pipeline phát hành (release.yml): lỗi đã sửa
 
-Workflow cũ chạy khi phát hành GitHub Release, không phải khi push tag; chỉ build mà không push image, thiếu quyền `packages: write`, và gọi Gradle wrapper sai trên Linux. Đã chuyển sang trigger `phat-hanh-*`, chạy test, đăng nhập GHCR và bật push image.
+Workflow cũ chạy khi phát hành GitHub Release, không phải khi push tag; chỉ build mà không push image, thiếu quyền `packages: write`, và gọi Gradle wrapper sai trên Linux. Đã chuyển sang trigger `phat-hanh-*`, chạy test, đăng nhập GHCR và bật push image. Tag `phat-hanh-1` trên commit main chạy xanh; pull image không đăng nhập thành công và container trả health `UP`.
 
 ### Nhật ký dùng AI
 
 | # | Bạn hỏi AI điều gì | AI gợi ý gì | Bạn giữ / sửa / bỏ, vì sao |
 |---|---|---|---|
-| 1 | Chẩn đoán Compose/Nginx bị hỏng và pipeline GHCR; sửa để hệ thống sẵn sàng thật trước khi phụ thuộc và healthcheck báo đúng. | Kiểm tra tên service/DB/port và kiểu mount đồng bộ, dùng healthcheck + `service_healthy`; đổi release sang tag trigger, cấp `packages: write`, bật push. | Giữ các đề xuất sau khi đối chiếu cấu hình: Gradle test/build thành công; DB/shop healthy; `/api/products` 200 và actuator báo DB UP. |
+| 1 | Chẩn đoán Compose/Nginx bị hỏng và pipeline GHCR; sửa để hệ thống sẵn sàng thật trước khi phụ thuộc và healthcheck báo đúng. | Kiểm tra tên service/DB/port và kiểu mount đồng bộ, dùng healthcheck + `service_healthy`; đổi release sang tag trigger, cấp `packages: write`, bật push. | Giữ các đề xuất sau khi đối chiếu cấu hình: Gradle test/build thành công; DB/shop healthy; `/api/products` 200, actuator báo DB UP; Actions release xanh và image pull công khai thành công. |
