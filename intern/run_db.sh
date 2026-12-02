@@ -8,6 +8,6 @@ docker run -d --name pg-tim-kiem \
     -e POSTGRES_PASSWORD=tk2026 \
     -e POSTGRES_USER=tk \
     -e POSTGRES_DB=timkiem \
-    -p 5432:5432 \
+    -p 5436:5432 \
     -v pgdata-tk:/var/lib/postgresql/data \
     postgres:16-alpine
